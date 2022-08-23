@@ -52,4 +52,26 @@
     <b>باشگاه مشتریان</b>
     </br>
     <p>می توانید یک سیستم باشگاه مشتریان داشته باشید</p>
+ <h3 id="#install-smsapi">
+        <a href="##install-smsapi">
+            نصب پکیج
+        </a>
+    </h3>
+    <p>
+        برای نصب این پکیج کافی است با استفاده از کامپوزر دستور زیر را اجرا کنید:
+    </p>
+</div>
+
+`        composer requires a line/map
+`
+
+<div dir="rtl">
+    <p>سپس این دستور را اجرا کنید:</p>
+</div>
+
+`
+php artisan vendor:publish --provider="Alizne\SmsApi\SmsApiServiceProvider"
+`
+<div dir="rtl">
+    <p>به همین راحتی پکیج نصب شد :)</p>
 </div>
