@@ -62,16 +62,28 @@
     </p>
 </div>
 
-`        composer requires a line/map
-`
+```
+composer requires a line/map
+```
 
 <div dir="rtl">
     <p>سپس این دستور را اجرا کنید:</p>
 </div>
 
-`
+```
 php artisan vendor:publish --provider="Alizne\SmsApi\SmsApiServiceProvider"
-`
+```
 <div dir="rtl">
     <p>به همین راحتی پکیج نصب شد :)</p>
+    <p>حالا باید تنظیمات پکیج را انجام دهید. به فایل .env بروید و موارد زیر را وارد کنید:</p>
+</div>
+
+```
+SMSAPI_API_KEY="Your Api Key" 
+SMSAPI_SECRET_KEY="Your Secret Key"
+SMSAPI_LINE_NUMBER="Your Line Number"
+```
+
+<div dir="rtl">
+    <i>مقادیر Api Key ، Secret Key و Line Number در پروفایل کاربری شما در <a href="https://sms.ir">sms.ir</a> موجود است.</i>
 </div>
