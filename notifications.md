@@ -1,6 +1,6 @@
-# نوتیفیکیشن
+# Notifications
 
-کانال `sms` به‌صورت خودکار ثبت می‌شود.
+The `sms` channel is registered automatically.
 
 ```php
 use Alizeinodin\SmsApi\Notifications\NotificationMessage;
@@ -12,7 +12,7 @@ class LoginCodeNotification extends Notification
 
     public function via($notifiable): array
     {
-        return ['sms']; // یا Sms::otpChannels()
+        return ['sms']; // or Sms::otpChannels()
     }
 
     public function toSms($notifiable): NotificationMessage

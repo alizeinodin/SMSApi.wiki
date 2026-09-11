@@ -1,19 +1,19 @@
-# امنیت
+# Security
 
-## ارسال OTP در برابر Vault
+## OTP delivery vs vault
 
-- **ارسال** (`template` / `otp`): کد را خودتان می‌سازید؛ پکیج فقط می‌فرستد.
-- **Vault** (`challenge`): پکیج می‌سازد، HMAC ذخیره می‌کند، تلاش و TTL را کنترل می‌کند.
+- **Delivery** (`template` / `otp`): you generate the code; package only sends it.
+- **Vault** (`challenge`): package generates, stores HMAC, checks attempts/TTL.
 
-## توصیه‌ها
+## Recommendations
 
-1. Redact را روشن نگه دارید: `SMSAPI_OTP_REDACT=true` (پیش‌فرض کانفیگ).
-2. برای Vault ترجیحاً **sync** بفرستید (`allow_queue=false`).
-3. `SMSAPI_OTP_PEPPER` بگذارید یا `APP_KEY` قوی داشته باشید.
-4. محدودیت per-recipient را فعال کنید (`smsapi:install resilience`).
-5. `$issued->code` را لاگ نکنید مگر در غیرپروداکشن با `reveal_code`.
-6. اگر صف Vault روشن است، `jobs` و `failed_jobs` را دادهٔ حساس بدانید.
+1. Enable redact: `SMSAPI_OTP_REDACT=true` (default on in config).
+2. Prefer **sync** vault sends (`allow_queue=false`).
+3. Set `SMSAPI_OTP_PEPPER` or rely on a strong `APP_KEY`.
+4. Enable per-recipient rate limits (`smsapi:install resilience`).
+5. Never log `$issued->code` unless `reveal_code` is intentionally on in non-prod.
+6. Treat queue workers / failed_jobs as sensitive if vault queue is enabled.
 
 ## Redaction
 
-کلیدهای حساس (`CODE`، `otp`، `token` و …) وقتی redact فعال باشد از `sms_logs.parameters`، `content` و `response` تو در تو حذف/جایگزین می‌شوند.
+Sensitive keys (`CODE`, `otp`, `token`, …) are scrubbed from `sms_logs.parameters`, `content`, and nested `response` when redact is enabled.

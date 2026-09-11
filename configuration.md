@@ -1,25 +1,25 @@
-# پیکربندی
+# Configuration
 
-فایل منتشرشده: `config/smsapi.php` (کلید کانفیگ: `smsapi`).
+Published file: `config/smsapi.php` (config key: `smsapi`).
 
-## کلیدهای مهم
+## Important keys
 
-| کلید | کاربرد |
-|------|--------|
-| `default` | درایور / connection پیش‌فرض |
-| `drivers.*` | اطلاعات احراز هویت ارائه‌دهنده‌ها |
-| `connections.*` | حساب‌های نام‌دار (مثلاً `smsir-otp`) |
-| `templates.*` | قالب منطقی → ID هر پنل |
-| `messages.*` | سیاست ارسال (`otp`، `marketing`، …) |
-| `queue.*` | نام صف‌ها و retry |
-| `otp.channel` | کانال پیش‌فرض قالب (`sms` / `mail` / `both`) |
-| `otp.vault.*` | OTP Vault اختیاری |
-| `otp.redact.*` | پنهان‌کردن `CODE` در لاگ |
-| `resilience.*` | Circuit breaker و rate limit |
-| `logging.*` | ذخیره در `sms_logs` |
-| `phone.*` | نرمال‌سازی شماره ایران |
+| Key | Purpose |
+|-----|---------|
+| `default` | Default driver / connection name |
+| `drivers.*` | Provider credentials |
+| `connections.*` | Named accounts (e.g. `smsir-otp`) |
+| `templates.*` | Logical template → provider IDs |
+| `messages.*` | Policies (`otp`, `marketing`, …) |
+| `queue.*` | Queue aliases & retry |
+| `otp.channel` | Default template channel (`sms`/`mail`/`both`) |
+| `otp.vault.*` | Optional OTP vault |
+| `otp.redact.*` | Redact `CODE` in logs |
+| `resilience.*` | Circuit breaker + rate limits |
+| `logging.*` | Persist to `sms_logs` |
+| `phone.*` | Iranian number normalization |
 
-## چند حساب روی یک پنل (Named connections)
+## Named connections
 
 ```php
 'connections' => [
@@ -33,12 +33,12 @@
 
 ```php
 Sms::connection('smsir-otp')->sendTemplate(...);
-Sms::driver('smsir-otp')->send(...); // معادل
+Sms::driver('smsir-otp')->send(...); // same
 ```
 
-## فلگ‌های محیطی بولین
+## Environment flags
 
-مقادیر بولین با `FILTER_VALIDATE_BOOLEAN` خوانده می‌شوند (`false` / `0` / `off` درست کار می‌کنند):
+Boolean env values use `FILTER_VALIDATE_BOOLEAN` (so `false` / `0` / `off` work correctly):
 
 ```env
 SMSAPI_OTP_VAULT_ENABLED=true

@@ -1,36 +1,36 @@
-# نصب
+# Installation
 
-## نیازمندی‌ها
+## Requirements
 
-- PHP **۸.۱+**
-- Laravel **۱۰ / ۱۱ / ۱۲**
-- افزونه‌ها: `mbstring`، `json`، `pdo` (برای لاگ و OTP Vault)
+- PHP **8.1+**
+- Laravel **10 / 11 / 12**
+- Extensions: `mbstring`, `json`, `pdo` (for logging & OTP vault)
 
-## نصب پکیج
+## Install
 
 ```bash
 composer require alizeinodin/smsapi
 php artisan smsapi:install
 ```
 
-با Auto-discovery، `SmsApiServiceProvider` و Facadeی `Sms` ثبت می‌شوند.
+Auto-discovery registers `SmsApiServiceProvider` and the `Sms` facade alias.
 
-## قابلیت‌های اختیاری
+## Optional features
 
-هستهٔ پکیج بدون migration کار می‌کند. هر وقت لازم بود:
+Core works without migrations. Enable extras when needed:
 
 ```bash
-php artisan smsapi:install logging      # جدول sms_logs
-php artisan smsapi:install delivery     # وب‌هوک تحویل + sync
-php artisan smsapi:install api          # API ارسال HTTP
-php artisan smsapi:install messaging    # راهنمای درایورهای پیام‌رسان
-php artisan smsapi:install balance      # هشدار کمبود اعتبار
+php artisan smsapi:install logging      # sms_logs table
+php artisan smsapi:install delivery     # DLR webhook + sync
+php artisan smsapi:install api          # HTTP send API
+php artisan smsapi:install messaging    # messenger driver hints
+php artisan smsapi:install balance      # low-balance alerts
 php artisan smsapi:install resilience   # circuit breaker + rate limit
-php artisan smsapi:install otp          # OTP Vault
+php artisan smsapi:install otp          # OTP vault
 php artisan smsapi:install all
 ```
 
-انتشار دستی:
+Publish manually:
 
 ```bash
 php artisan vendor:publish --tag=smsapi-config
@@ -38,13 +38,13 @@ php artisan vendor:publish --tag=smsapi-migrations
 php artisan vendor:publish --tag=smsapi-mail
 ```
 
-## حداقل تنظیمات `.env`
+## Minimal `.env`
 
 ```env
 SMSAPI_DRIVER=smsir
 SMSAPI_API_KEY=your-api-key
 SMSAPI_LINE_NUMBER=30007
 
-# لوکال / CI بدون پنل واقعی:
+# Local / CI without providers:
 # SMSAPI_DRIVER=array
 ```

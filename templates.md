@@ -1,6 +1,6 @@
-# قالب‌ها
+# Templates
 
-یک‌بار نام منطقی تعریف کنید؛ برای هر ارائه‌دهنده ID قالب / پترن را نگاشت کنید.
+Register logical names once; map to each provider’s template / pattern ID.
 
 ```php
 // config/smsapi.php
@@ -10,22 +10,22 @@
         'kavenegar' => 'verify',
         'array' => 'otp-array',
         'mail' => [
-            'subject' => 'کد ورود شما',
+            'subject' => 'Your login code',
         ],
     ],
 ],
 ```
 
-## ارسال قالب
+## Delivery API
 
 ```php
-// کد را خودتان می‌سازید
+// You supply the code
 Sms::template('otp-login')->to($user)->send(['CODE' => '12345']);
 
-// Alias — باز هم فقط ارسال است، نه Vault
+// Alias (still delivery-only — not the vault)
 Sms::otp('otp-login')->to($user)->send(['CODE' => '12345']);
 
-// کانال‌ها
+// Channels
 Sms::otp('otp-login')->to($user)->mail()->send(['CODE' => '12345']);
 Sms::otp('otp-login')->to($user)->both()->send(['CODE' => '12345']);
 ```
@@ -34,5 +34,4 @@ Sms::otp('otp-login')->to($user)->both()->send(['CODE' => '12345']);
 SMSAPI_OTP_CHANNEL=sms   # sms | mail | both
 ```
 
-!!! warning
-    `Sms::otp()` کد را **نمی‌سازد و بررسی نمی‌کند**. برای آن به [OTP Vault](otp-vault) مراجعه کنید.
+> **Warning:** `Sms::otp()` does **not** generate or verify codes. See [OTP vault](otp-vault).

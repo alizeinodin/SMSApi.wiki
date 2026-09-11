@@ -1,6 +1,6 @@
-# HTTP API و وب‌هوک
+# HTTP API & webhooks
 
-## API ارسال HTTP
+## HTTP send API
 
 ```bash
 php artisan smsapi:install api
@@ -19,13 +19,13 @@ Content-Type: application/json
 
 {
   "to": "09121234567",
-  "message": "سلام"
+  "message": "Hello"
 }
 ```
 
-اگر API خاموش باشد، Middleware مقدار **۴۰۴** برمی‌گرداند.
+Middleware returns **404** when the API is disabled.
 
-## وب‌هوک وضعیت تحویل
+## Delivery webhooks
 
 ```bash
 php artisan smsapi:install delivery
@@ -40,7 +40,7 @@ SMSAPI_WEBHOOK_TOKEN=secret
 POST /smsapi/webhooks/delivery
 ```
 
-همگام‌سازی اختیاری:
+Optional sync:
 
 ```bash
 php artisan smsapi:sync-delivery

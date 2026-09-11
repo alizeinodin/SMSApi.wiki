@@ -1,8 +1,8 @@
-# OTP Vault
+# OTP vault
 
-ماژول اختیاری: **ساخت کد → ذخیره HMAC-SHA256 → ارسال → بررسی**.
+Optional module: **generate → HMAC-SHA256 store → deliver → check**.
 
-## فعال‌سازی
+## Enable
 
 ```bash
 php artisan smsapi:install otp
@@ -13,17 +13,16 @@ SMSAPI_OTP_VAULT_ENABLED=true
 SMSAPI_OTP_LENGTH=5
 SMSAPI_OTP_TTL=300
 SMSAPI_OTP_MAX_ATTEMPTS=5
-# SMSAPI_OTP_VAULT_STORE=database  # یا cache
-# SMSAPI_OTP_PEPPER=               # پیش‌فرض: APP_KEY
+# SMSAPI_OTP_VAULT_STORE=database  # or cache
+# SMSAPI_OTP_PEPPER=               # defaults to APP_KEY
 ```
 
-## صدور و بررسی
+## Issue + verify
 
 ```php
 use Alizeinodin\SmsApi\Facades\Sms;
 
-// purpose = فضای نام vault (مثلاً login)
-// template = نام قالب پیامک/ایمیل
+// purpose = vault namespace ("login"); template = SMS/mail template name
 Sms::challenge('login')
     ->template('otp-login')
     ->to($user)
@@ -37,20 +36,20 @@ if ($result->ok()) {
 }
 ```
 
-## مدل امنیتی
+## Security model
 
-| قانون | رفتار |
-|-------|--------|
-| ذخیره | فقط HMAC — بدون plaintext در دیتابیس |
-| اتصال | هش شامل recipient + purpose + code |
-| مصرف | اتمیک — موفقیت همزمان دوم رد می‌شود |
-| تلاش | روی mismatch زیاد می‌شود؛ بعد از سقف قفل |
-| TTL | چالش منقضی رد می‌شود |
-| صدور مجدد | چالش فعال قبلی باطل می‌شود |
-| Throttle | به ازای گیرنده (+ purpose) هنگام صدور |
-| پیش‌فرض sync | تا `CODE` روی صف نرود |
+| Rule | Behavior |
+|------|----------|
+| Storage | HMAC only — never plaintext in DB |
+| Binding | Hash includes recipient + purpose + code |
+| Consume | Atomic — second concurrent success fails |
+| Attempts | Incremented on mismatch; lock after max |
+| TTL | Expired challenges rejected |
+| Re-issue | Invalidates previous active challenge |
+| Throttle | Per recipient (+ purpose) on issue |
+| Sync default | Avoids putting `CODE` on the queue |
 
-### ارسال صف‌شده (اختیاری)
+### Queued delivery (opt-in)
 
 ```env
 SMSAPI_OTP_VAULT_ALLOW_QUEUE=true
@@ -60,15 +59,14 @@ SMSAPI_OTP_VAULT_ALLOW_QUEUE=true
 Sms::challenge('login')->template('otp-login')->to($user)->queue('otp')->send();
 ```
 
-اگر job برای همیشه fail شود، چالش از طریق `SendMessageJob::failed()` باطل می‌شود.
+If the job permanently fails, the challenge is invalidated via `SendMessageJob::failed()`.
 
-!!! danger
-    در حالت صف، `CODE` داخل payload جاب می‌ماند. برای OTP تولیدی، ترجیحاً sync بماند.
+> **Danger:** Queued vault sends still serialize `CODE` into the job payload. Prefer sync for production OTP.
 
-## نام‌گذاری
+## Naming
 
-| API | معنی |
-|-----|------|
-| `Sms::otp('tpl')` | فقط ارسال قالب (خودتان `CODE` می‌دهید) |
-| `Sms::challenge('purpose')` | چرخه Vault |
-| `Sms::otpVault()` | سرویس سطح پایین Vault |
+| API | Meaning |
+|-----|---------|
+| `Sms::otp('tpl')` | Deliver template (you provide `CODE`) |
+| `Sms::challenge('purpose')` | Vault lifecycle |
+| `Sms::otpVault()` | Low-level vault service |

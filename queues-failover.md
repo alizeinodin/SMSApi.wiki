@@ -1,6 +1,6 @@
-# صف و Failover
+# Queues & failover
 
-## صف
+## Queues
 
 ```php
 Sms::queue('otp')->sendTemplate('0912...', 'otp-login', ['CODE' => '1']);
@@ -31,7 +31,7 @@ SMSAPI_FAILOVER_DRIVERS=smsir,kavenegar
 Sms::failover(['smsir', 'kavenegar'])->send(...);
 ```
 
-اگر همه fail شوند، `FailoverException` با لیست `attempts` پرتاب می‌شود.
+On total failure throws `FailoverException` with per-driver `attempts`.
 
 ## Resilience
 
@@ -39,5 +39,5 @@ Sms::failover(['smsir', 'kavenegar'])->send(...);
 php artisan smsapi:install resilience
 ```
 
-- Circuit breaker به ازای هر درایور
-- Rate limit: سراسری / درایور / کانال / **گیرنده**
+- Circuit breaker per driver
+- Rate limits: global / driver / channel / **recipient**

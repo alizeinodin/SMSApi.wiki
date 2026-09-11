@@ -1,29 +1,29 @@
-# درایورها
+# Drivers
 
-## پیامک (ارائه‌دهندگان ایرانی)
+## SMS (Iranian providers)
 
-از جمله: `smsir`، `kavenegar`، `ghasedak`، `melipayamak`، `farazsms`، `magfa`، `ippanel`، `niksms`، `mediana`، `avanak` (صوتی)، خانوادهٔ پیامک‌پنل / پیامک‌نوین و …
+Includes (non-exhaustive): `smsir`, `kavenegar`, `ghasedak`, `melipayamak`, `farazsms`, `magfa`, `ippanel`, `niksms`, `mediana`, `avanak` (voice), Payamak Panel family, …
 
-## پیام‌رسان‌ها
+## Messengers
 
-`telegram`، `whatsapp`، `bale`، `eitaa`، `rubika`، `gap`، `igap`، `messenger`، `viber`، `line`، `discord`، `slack`
+`telegram`, `whatsapp`, `bale`, `eitaa`, `rubika`, `gap`, `igap`, `messenger`, `viber`, `line`, `discord`, `slack`
 
-## ابزار توسعه
+## Built-in utilities
 
-| درایور | کاربرد |
-|--------|--------|
-| `array` | حافظه (تست / لوکال) |
-| `log` | نوشتن در لاگ لاراول (`LogTransport`) |
+| Driver | Use |
+|--------|-----|
+| `array` | In-memory (tests / local) |
+| `log` | Write to Laravel log (`LogTransport`) |
 
-## درایور سفارشی
+## Custom driver
 
 ```php
 use Alizeinodin\SmsApi\Facades\Sms;
 
 Sms::registerDriver('my-gateway', MyGatewayDriver::class);
 
-// یا
+// or
 Sms::extend('my-gateway', fn ($app) => new MyGatewayDriver(config('smsapi.drivers.my-gateway')));
 ```
 
-برای messengerها `MessageDriver` و برای SMS کامل `SmsDriver` را پیاده کنید.
+Implement `MessageDriver` (messengers) or `SmsDriver` (full SMS).
