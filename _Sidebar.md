@@ -10,5 +10,6 @@
 * [Notifications](notifications)
 * [HTTP API & webhooks](http-api)
 * [Drivers](drivers)
+* [Adding a provider](adding-a-provider)
 * [Testing](testing)
 * [Security](security)

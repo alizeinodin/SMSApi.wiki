@@ -78,5 +78,6 @@ php artisan smsapi:install resilience   # optional rate limit / circuit breaker
 - [Notifications](notifications)
 - [HTTP API & webhooks](http-api)
 - [Drivers](drivers)
+- [Adding a provider](adding-a-provider)
 - [Testing](testing)
 - [Security](security)

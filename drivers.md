@@ -27,3 +27,9 @@ Sms::extend('my-gateway', fn ($app) => new MyGatewayDriver(config('smsapi.driver
 ```
 
 Implement `MessageDriver` (messengers) or `SmsDriver` (full SMS).
+
+---
+
+## Custom providers
+
+See **[Adding a provider](adding-a-provider)** for a full walkthrough (`registerDriver`, `extend`, named connections).
