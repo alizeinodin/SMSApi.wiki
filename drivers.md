@@ -30,6 +30,6 @@ Implement `MessageDriver` (messengers) or `SmsDriver` (full SMS).
 
 ---
 
-## Custom providers
+## Custom drivers
 
-See **[Adding a provider](adding-a-provider)** for a full walkthrough (`registerDriver`, `extend`, named connections).
+See **[Adding a driver](adding-a-driver)** for a full walkthrough (`registerDriver`, `extend`, named connections).
